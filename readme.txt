@@ -62,6 +62,13 @@ This plugin only respects the messages that use `notice`, `update-nag`, `updated
 3. Notifications screen
 
 == Changelog ==
+= 0.3.2 =
+* Fix: notices that use only the `notice` class or the legacy `updated`, `error` and `update-nag` classes are now shown on the notifications screen.
+* Fix: elements inside a notice (e.g. `notice-dismiss` buttons) are no longer counted and displayed as separate notices.
+* Restore libxml error handling after parsing notices.
+* Performance: the notification count is saved with the notices instead of being parsed on every admin page load.
+* Requires PHP 7.4 or higher.
+
 = 0.3.1 (August 11, 2026) =
 * Dependency update.
 * Tested with WP 7.1
