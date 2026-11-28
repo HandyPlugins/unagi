@@ -5,7 +5,7 @@
  * Description:       Unagi clean-up your WordPress notices from the dashboard and show them under the "Notifications" pages.
  * Version:           0.3.1
  * Requires at least: 5.0
- * Requires PHP:      5.6
+ * Requires PHP:      7.4
  * Author:            HandyPlugins
  * Author URI:        https://handyplugins.co/
  * License:           GPL v2 or later
