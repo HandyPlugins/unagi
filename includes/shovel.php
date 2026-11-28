@@ -11,6 +11,7 @@ namespace Unagi\Shovel;
 
 use const Unagi\Constants\USER_META_KEY;
 use function Unagi\Utils\show_notifications_nicely;
+use function Unagi\Notifications\parse_notifications;
 
 // phpcs:disable WordPress.WhiteSpace.PrecisionAlignment.Found
 
@@ -91,6 +92,8 @@ function stop_shoveling() {
 		echo $diff; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 	}
 
+	$notification_info = parse_notifications( $unagi_nags );
+
 	/**
 	 * Update user meta only when the content changes
 	 */
@@ -100,6 +103,7 @@ function stop_shoveling() {
 		[
 			'hash'    => $hash,
 			'content' => $unagi_nags,
+			'count'   => $notification_info['count'],
 		]
 	);
 }

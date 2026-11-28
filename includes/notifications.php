@@ -35,9 +35,9 @@ function add_notification_page() {
 	 * Don't need to display count if we are not showing the output in the nice way
 	 */
 	if ( show_notifications_nicely() ) {
-		$notification_info = prepare_notification_info();
-		if ( $notification_info['count'] > 0 ) {
-			$menu_title .= sprintf( '<span class="update-plugins"><span class="update-count">%d</span></span>', absint( $notification_info['count'] ) );
+		$count = get_notification_count();
+		if ( $count > 0 ) {
+			$menu_title .= sprintf( '<span class="update-plugins"><span class="update-count">%d</span></span>', absint( $count ) );
 		}
 	}
 
@@ -95,6 +95,37 @@ function prepare_notification_info() {
 
 	$notification_content = ( isset( $notification['content'] ) ? $notification['content'] : '' );
 
+	return parse_notifications( $notification_content );
+}
+
+/**
+ * Get the notification count for the menu badge.
+ *
+ * Uses the count saved along with the content, so the buffer isn't parsed on every admin page load.
+ *
+ * @return int
+ */
+function get_notification_count() {
+	$notification = get_user_meta( get_current_user_id(), USER_META_KEY, true );
+
+	if ( isset( $notification['count'] ) ) {
+		return (int) $notification['count'];
+	}
+
+	// Saved by an older version without the count.
+	$notification_info = prepare_notification_info();
+
+	return $notification_info['count'];
+}
+
+/**
+ * Extract the notices from the buffered output
+ *
+ * @param string $notification_content Buffered admin_notices output.
+ *
+ * @return array
+ */
+function parse_notifications( $notification_content ) {
 	if ( function_exists( 'mb_encode_numericentity' ) ) {
 		$convmap              = array( 0x80, 0x10ffff, 0, 0xffffff ); // Range of characters to convert
 		$notification_content = mb_encode_numericentity( $notification_content, $convmap, 'UTF-8' );
