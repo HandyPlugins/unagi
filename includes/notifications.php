@@ -107,9 +107,11 @@ function prepare_notification_info() {
 		];
 	}
 
-	$doc = new DOMDocument( '1.0', 'UTF-8' );
-	libxml_use_internal_errors( true );
+	$doc               = new DOMDocument( '1.0', 'UTF-8' );
+	$use_libxml_errors = libxml_use_internal_errors( true );
 	$doc->loadHTML( $notification_content );
+	libxml_clear_errors();
+	libxml_use_internal_errors( $use_libxml_errors );
 	$xpath = new DOMXPath( $doc );
 
 	/**
