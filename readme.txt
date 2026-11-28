@@ -2,9 +2,9 @@
 Contributors:      handyplugins, m_uysl
 Tags:              notification,nags,admin notice,
 Requires at least: 5.0
-Tested up to:      7.1
+Tested up to:      7.2
 Requires PHP:      7.4
-Stable tag:        0.3.1
+Stable tag:        0.4
 License:           GPLv2 or later
 License URI:       http://www.gnu.org/licenses/gpl-2.0.html
 Donate link:       https://handyplugins.co/donate/
@@ -62,12 +62,14 @@ This plugin only respects the messages that use `notice`, `update-nag`, `updated
 3. Notifications screen
 
 == Changelog ==
-= 0.3.2 =
+
+= 0.4 (November 28, 2026) =
 * Fix: notices that use only the `notice` class or the legacy `updated`, `error` and `update-nag` classes are now shown on the notifications screen.
 * Fix: elements inside a notice (e.g. `notice-dismiss` buttons) are no longer counted and displayed as separate notices.
 * Restore libxml error handling after parsing notices.
 * Performance: the notification count is saved with the notices instead of being parsed on every admin page load.
 * Requires PHP 7.4 or higher.
+* Tested with WP 7.2
 
 = 0.3.1 (August 11, 2026) =
 * Dependency update.
