@@ -113,12 +113,29 @@ function prepare_notification_info() {
 	$xpath = new DOMXPath( $doc );
 
 	/**
-	 * Don't care if the notices don't respect default "notice" classes.
+	 * Match whole class names (not substrings like "notice-dismiss"), include the legacy
+	 * "updated", "error" and "update-nag" wrappers, and skip matches nested inside another notice
+	 * so each notice is counted and rendered once.
+	 */
+	$has_class = function ( $class_name ) {
+		return sprintf( "contains(concat(' ', normalize-space(@class), ' '), ' %s ')", $class_name );
+	};
+
+	$is_notice = sprintf(
+		'%s or %s or (self::div and (%s or %s))',
+		$has_class( 'notice' ),
+		$has_class( 'update-nag' ),
+		$has_class( 'updated' ),
+		$has_class( 'error' )
+	);
+
+	/**
+	 * Don't care if the notices don't respect default notice classes.
 	 * But adding a filter just in case someone else needed
 	 *
 	 * @since 0.1.0
 	 */
-	$expression = apply_filters( 'unagi_xpath_expression', "//*[contains(@class, 'notice ') or contains(@class, ' notice') ]" );
+	$expression = apply_filters( 'unagi_xpath_expression', sprintf( '//*[%1$s][not(ancestor::*[%1$s])]', $is_notice ) );
 	$nodes      = $xpath->query( $expression ); // notification nodes
 
 	$collector = new DOMDocument( '1.0', 'UTF-8' );

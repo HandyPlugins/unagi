@@ -21,7 +21,7 @@ It buffers all the output that hooked into `admin_notices` action and then displ
 
 = Limitations & Tips =
 - If, there is a notification message only added for a particular page. It won't be displayed on the notifications page. You can use `unagi_show_diff` filter to allow displaying non-global messages.
-- The plugin only respects notifications messages that have "notice" class by default. Most of the plugins use "notice" class as a wrapper of the output. You can use `unagi_xpath_expression` filter to customize targered xpath.
+- The plugin only respects notifications messages that have "notice", "update-nag", "updated" or "error" class by default. Most of the plugins use "notice" class as a wrapper of the output. You can use `unagi_xpath_expression` filter to customize targered xpath.
 - `edit_posts` is the default capability. It can be overridden with `unagi_required_capability` filter.
 - By default, plugin saves the output in the usermeta and renders saved output. If you need to avoid DB calls, you can use `unagi_show_notifications_nicely` filter.
 
@@ -53,7 +53,7 @@ Bug reports and pull requests are welcome on [Github](https://github.com/HandyPl
 
 = Some of the messages are missing under the notifications page? =
 
-This plugin only respects the messages that use `notice` class.  And, the notices that added to a particular page might not be shown. You can use `unagi_show_diff` filter to display them.
+This plugin only respects the messages that use `notice`, `update-nag`, `updated` or `error` class.  And, the notices that added to a particular page might not be shown. You can use `unagi_show_diff` filter to display them.
 
 == Screenshots ==
 
